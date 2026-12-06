@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="ownchat-token" content="__OWNCHAT_TOKEN__">
+  <title>ownchat · Local Multi-AI Chat Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="4" width="28" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <circle cx="11" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="21" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="11" y1="12.5" x2="21" y2="12.5" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ownchat</span>
+        <span class="brand-sub" id="stats-pill">Loading archive...</span>
+      </div>
+    </div>
+
+    <nav class="view-nav" aria-label="Primary views">
+      <button type="button" class="nav-btn is-active" data-view="chats" aria-current="page">Chats</button>
+      <button type="button" class="nav-btn" data-view="snippets">Code Vault</button>
+      <button type="button" class="nav-btn" data-view="sync">Sync &amp; Extension</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <label class="import-trigger" for="file-import-input">
+        <span>Import ZIP / JSON</span>
+        <input id="file-import-input" type="file" accept=".zip,.json,.jsonl,.html,.md" multiple hidden>
+      </label>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false" aria-label="Toggle dark theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Conversation index" id="sidebar-panel">
+      <search class="search-box">
+        <form id="search-form" autocomplete="off">
+          <label for="search-input" class="visually-hidden">Search all AI chats</label>
+          <input id="search-input" type="search" placeholder="Search chats... (from:claude lang:rust)" spellcheck="false">
+          <span class="search-meta" id="search-timing" aria-live="polite"></span>
+        </form>
+      </search>
+
+      <div class="provider-chips" id="provider-chips" role="group" aria-label="Filter by provider">
+        <button type="button" class="chip is-active" data-provider="all" aria-pressed="true">All</button>
+      </div>
+
+      <div class="drop-hint" id="drop-zone">
+        Drop ChatGPT, Claude, Grok, or Gemini ZIP / JSON here
+      </div>
+
+      <ul class="chat-list" id="chat-list" role="list"></ul>
+    </aside>
+
+    <main id="main-content" class="main-pane" tabindex="-1">
+      <!-- View 1: Chat Reader -->
+      <section id="view-chats" class="view-panel">
+        <div id="empty-reader" class="empty-state">
+          <h1>Own every AI conversation you have ever had.</h1>
+          <p>Select a conversation on the left, drop a ChatGPT / Claude / Grok / Gemini export ZIP, or click <strong>Save to OwnChat</strong> in the Chrome extension.</p>
+          <div class="quick-hints">
+            <code>from:chatgpt</code>
+            <code>from:claude</code>
+            <code>lang:rust</code>
+            <code>has:code</code>
+          </div>
+        </div>
+
+        <article id="chat-reader" class="chat-reader" hidden>
+          <header class="reader-header">
+            <div>
+              <div class="reader-badges">
+                <span class="badge" id="reader-provider"></span>
+                <span class="meta-text" id="reader-meta"></span>
+              </div>
+              <h1 id="reader-title"></h1>
+            </div>
+            <div class="reader-actions">
+              <button type="button" class="btn btn-amber" id="btn-teleport">Teleport &rarr;</button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-md">Copy Markdown</button>
+              <button type="button" class="btn btn-danger" id="btn-delete-chat">Delete</button>
+            </div>
+          </header>
+          <ol class="message-stream" id="message-stream"></ol>
+        </article>
+      </section>
+
+      <!-- View 2: Code Vault -->
+      <section id="view-snippets" class="view-panel" hidden>
+        <header class="section-header">
+          <div>
+            <h2>Code Vault</h2>
+            <p class="meta-text">Every fenced code block extracted across all your AI providers.</p>
+          </div>
+          <search class="snippet-search">
+            <label for="snippet-filter" class="visually-hidden">Filter code snippets</label>
+            <input id="snippet-filter" type="search" placeholder="Filter code or title...">
+          </search>
+        </header>
+        <div class="lang-chips" id="lang-chips" role="group" aria-label="Filter snippets by language"></div>
+        <div class="snippet-grid" id="snippet-grid"></div>
+      </section>
+
+      <!-- View 3: Sync & Extension -->
+      <section id="view-sync" class="view-panel" hidden>
+        <header class="section-header">
+          <div>
+            <h2>Sync, Export &amp; Chrome Extension</h2>
+            <p class="meta-text">100% local on <code>127.0.0.1</code>. Zero cloud accounts, zero telemetry.</p>
+          </div>
+        </header>
+
+        <div class="card-grid">
+          <section class="card">
+            <h3>1. Chrome Extension Pairing</h3>
+            <p>Install the unpacked <code>extension/</code> folder in Chrome/Edge, then paste this local bearer token into the popup to enable 1-click capture &amp; cross-AI Teleport.</p>
+            <div class="token-row">
+              <code id="pairing-token" class="token-value"></code>
+              <button type="button" class="btn btn-primary" id="btn-copy-token">Copy Token</button>
+            </div>
+            <p class="meta-text">Endpoint: <code>http://127.0.0.1:4190/api/capture</code></p>
+          </section>
+
+          <section class="card">
+            <h3>2. Local Coding Agent Sync</h3>
+            <p>Scan <code>~/.claude/projects</code>, <code>~/.codex/sessions</code>, and <code>~/.gemini/tmp</code> on this machine and merge them into your searchable archive.</p>
+            <button type="button" class="btn btn-primary" id="btn-sync-local">Scan Local CLI Sessions</button>
+            <p class="meta-text" id="sync-status"></p>
+          </section>
+
+          <section class="card">
+            <h3>3. Obsidian / Markdown Vault Export</h3>
+            <p>Export every conversation as clean YAML-frontmatter Markdown files (with automatic secret scrubbing) so you never lose access when cancelling subscriptions.</p>
+            <div class="export-row">
+              <label for="export-path" class="visually-hidden">Export folder path</label>
+              <input id="export-path" type="text" placeholder="Optional output folder path (defaults to ~/.ownchat/export-markdown)">
+              <label class="checkbox-label">
+                <input id="export-redact" type="checkbox" checked>
+                <span>Redact API keys &amp; secrets</span>
+              </label>
+              <button type="button" class="btn btn-primary" id="btn-export-vault">Export Markdown Vault</button>
+            </div>
+            <p class="meta-text" id="export-status"></p>
+          </section>
+
+          <section class="card">
+            <h3>4. Local Read-Only MCP Server</h3>
+            <p>Give Claude Code, Cursor, or Codex read-only search over all your saved web chats:</p>
+            <pre role="region" aria-label="MCP configuration snippet" tabindex="0"><code>{
+  "mcpServers": {
+    "ownchat": {
+      "command": "ownchat",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="teleport-dialog" class="modal" aria-labelledby="teleport-heading">
+    <div class="modal-header">
+      <h2 id="teleport-heading">Teleport Conversation</h2>
+      <button type="button" class="icon-btn" id="btn-close-teleport" aria-label="Close teleport dialog">&times;</button>
+    </div>
+    <p class="meta-text">Hit a rate limit or switching models? Generate a clean, secret-scrubbed handoff brief and continue seamlessly.</p>
+    <div class="teleport-controls">
+      <div class="target-group" role="group" aria-label="Target AI">
+        <button type="button" class="chip is-active" data-target="claude" aria-pressed="true">Claude</button>
+        <button type="button" class="chip" data-target="chatgpt" aria-pressed="false">ChatGPT</button>
+        <button type="button" class="chip" data-target="gemini" aria-pressed="false">Gemini</button>
+        <button type="button" class="chip" data-target="grok" aria-pressed="false">Grok</button>
+        <button type="button" class="chip" data-target="deepseek" aria-pressed="false">DeepSeek</button>
+        <button type="button" class="chip" data-target="ide" aria-pressed="false">IDE / CLI</button>
+        <label for="teleport-target-select" class="visually-hidden">All Web AI targets</label>
+        <select id="teleport-target-select" class="target-select">
+          <option value="">More Web AIs...</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="ai-studio">Google AI Studio</option>
+          <option value="mistral">Mistral Le Chat</option>
+          <option value="qwen">Qwen Chat</option>
+          <option value="kimi">Kimi</option>
+          <option value="t3-chat">T3 Chat</option>
+          <option value="duck-ai">Duck.ai</option>
+          <option value="poe">Poe</option>
+          <option value="copilot">Microsoft Copilot</option>
+          <option value="meta-ai">Meta AI</option>
+          <option value="huggingchat">HuggingChat</option>
+          <option value="openrouter">OpenRouter Chat</option>
+          <option value="zai">Z.ai</option>
+        </select>
+      </div>
+      <label class="checkbox-label">
+        <input id="teleport-redact" type="checkbox" checked>
+        <span>Auto-redact API keys &amp; secrets</span>
+      </label>
+    </div>
+    <div class="teleport-status" id="teleport-redaction-banner"></div>
+    <label for="teleport-preview" class="visually-hidden">Generated handoff brief</label>
+    <textarea id="teleport-preview" class="teleport-textarea" rows="12" readonly></textarea>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="btn-copy-brief">Copy Brief</button>
+      <button type="button" class="btn btn-amber" id="btn-open-target">Copy &amp; Open Target AI</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

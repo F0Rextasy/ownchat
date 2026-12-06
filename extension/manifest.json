@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "ownchat — 1-Click Local AI Chat Saver & Teleport",
+  "version": "0.1.0",
+  "description": "Save conversations from 18 Web AIs (ChatGPT, Claude, Gemini, Perplexity, Grok, DeepSeek, AI Studio, Mistral, Qwen, Kimi, T3 Chat, Duck.ai, Poe, Copilot, Meta AI, HuggingChat, OpenRouter, Z.ai) locally or teleport across AIs and IDEs in 1 click.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ownchat",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://aistudio.google.com/*",
+    "https://www.perplexity.ai/*",
+    "https://perplexity.ai/*",
+    "https://grok.com/*",
+    "https://chat.deepseek.com/*",
+    "https://chat.mistral.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://kimi.com/*",
+    "https://www.kimi.com/*",
+    "https://kimi.moonshot.cn/*",
+    "https://poe.com/*",
+    "https://copilot.microsoft.com/*",
+    "https://meta.ai/*",
+    "https://www.meta.ai/*",
+    "https://duck.ai/*",
+    "https://duckduckgo.com/*",
+    "https://t3.chat/*",
+    "https://huggingface.co/chat/*",
+    "https://openrouter.ai/chat*",
+    "https://chat.z.ai/*",
+    "http://127.0.0.1:4190/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://grok.com/*",
+        "https://chat.deepseek.com/*",
+        "https://chat.mistral.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://kimi.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.moonshot.cn/*",
+        "https://poe.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://meta.ai/*",
+        "https://www.meta.ai/*",
+        "https://duck.ai/*",
+        "https://duckduckgo.com/*",
+        "https://t3.chat/*",
+        "https://huggingface.co/chat/*",
+        "https://openrouter.ai/chat*",
+        "https://chat.z.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
