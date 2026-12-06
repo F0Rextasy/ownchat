@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ownchat logo" width="240">
+  <img src="https://raw.githubusercontent.com/F0Rextasy/ownchat/main/assets/logo.svg" alt="ownchat logo" width="240">
 </p>
 
 <h1 align="center">ownchat</h1>
@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1D4ED8.svg" alt="MIT License"></a>
+  <a href="https://crates.io/crates/ownchat"><img src="https://img.shields.io/crates/v/ownchat.svg?color=1D4ED8" alt="crates.io"></a>
+  <a href="https://github.com/F0Rextasy/ownchat/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-1D4ED8.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/rust-3.85%20MB%20single%20binary-B45309.svg" alt="Rust 3.85 MB binary">
   <a href="https://github.com/F0Rextasy/ownchat/actions/workflows/ci.yml"><img src="https://github.com/F0Rextasy/ownchat/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://t.me/BigBull_App"><img src="https://img.shields.io/badge/Telegram-Community-26A5E4.svg" alt="Telegram Community"></a>
@@ -20,7 +21,7 @@
 ---
 
 <p align="center">
-  <img src="assets/demo.gif" alt="ownchat live demo: instant FTS5 search, secret-scrubbed Teleport handoff, Code Vault, and dark mode" width="100%">
+  <img src="https://raw.githubusercontent.com/F0Rextasy/ownchat/main/assets/demo.gif" alt="ownchat live demo: instant FTS5 search, secret-scrubbed Teleport handoff, Code Vault, and dark mode" width="100%">
 </p>
 
 ## Why ownchat?
@@ -52,8 +53,8 @@ Your work is split across ChatGPT, Claude, Gemini, Perplexity, Grok, Claude Code
 
 <table>
   <tr>
-    <td><img src="assets/hero-light.png" alt="ownchat Archival Light Theme"></td>
-    <td><img src="assets/hero-dark.png" alt="ownchat Archival Dark Theme"></td>
+    <td><img src="https://raw.githubusercontent.com/F0Rextasy/ownchat/main/assets/hero-light.png" alt="ownchat Archival Light Theme"></td>
+    <td><img src="https://raw.githubusercontent.com/F0Rextasy/ownchat/main/assets/hero-dark.png" alt="ownchat Archival Dark Theme"></td>
   </tr>
 </table>
 
@@ -62,7 +63,7 @@ Your work is split across ChatGPT, Claude, Gemini, Perplexity, Grok, Claude Code
 ## Architecture
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="ownchat local architecture diagram" width="100%">
+  <img src="https://raw.githubusercontent.com/F0Rextasy/ownchat/main/assets/architecture.svg" alt="ownchat local architecture diagram" width="100%">
 </p>
 
 Security model:
@@ -98,8 +99,10 @@ ownchat bench --messages 10000
 ### 1. Install & Try in 5 Seconds
 
 ```bash
+# Install from crates.io (or download a prebuilt binary from GitHub Releases):
+cargo install ownchat
+
 # Try immediately with built-in multi-AI sample data (zero disk writes):
-cargo install --path .
 ownchat --demo
 
 # Or launch your real local archive on http://127.0.0.1:4190:
